@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}GK &amp; Co. - Colección{% endblock %}
+
+{% block content %}
+<section>
+  <h2>Schedules and Services</h2>
+  <p><strong>Hours of operation:</strong> Monday to Saturday, from 10:00 to 20:00</p>
+  <p><strong>Services:</strong> Personalized service, custom orders, style consulting, international deliveries.</p>
+</section>
+
+<section>
+  <h2>Product Collection</h2>
+  <div class="catalogo-centrado">
+    {% if products %}
+      {% for p in products %}
+        <div class="producto-central">
+          {% if p.static_image_path %}
+            <img src="{% static p.static_image_path %}" alt="{{ p.nombre }}" class="producto-img-grande">
+          {% else %}
+            <img src="{% static 'img/default.png' %}" alt="Sin imagen" class="producto-img-grande">
+          {% endif %}
+          <h3>{{ p.nombre }}</h3>
+          {% if p.descripcion %}
+            <p>{{ p.descripcion }}</p>
+          {% endif %}
+          <p><strong>€{{ p.precio }}</strong></p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No hay productos disponibles.</p>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+/* Contenedor centrado */
+.catalogo-centrado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px; /* espacio entre productos */
+  padding: 40px 0;
+}
+
+/* Estilo para cada producto */
+.producto-central {
+  text-align: center;
+  max-width: 600px; /* ancho máximo del producto */
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.producto-img-grande {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* Títulos y descripción elegantes */
+.producto-central h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.producto-central p {
+  font-size: 1rem;
+  color: #2c2c2c;
+}
+
+.producto-central strong {
+  font-weight: 700;
+  color: #2d2d2d;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Nuestra Empresa - GK &amp; Co.{% endblock %}
+
+{% block content %}
+<section id="history">
+  <h2>Nuestra Historia</h2>
+  <img src="{% static 'img/history.png' %}" alt="Historia de GK" class="main-image" />
+
+  <p>Nacida del susurro de los años dorados y del ojo atento de una mente soñadora, GK &amp; Co. es más que una marca: es una declaración silenciosa de elegancia atemporal.</p>
+  <p>Desde temprana edad, su creadora encontró en la moda algo más que una forma de vestir: era una forma de sentir, de mirar el mundo a través de los detalles, de la calidad, del alma de las cosas bien hechas.</p>
+  <p>Inspirada por el encanto de los años pasados —donde el lujo no era estridente, sino natural—, creció admirando el guardarropa de generaciones anteriores: los relojes heredados, los collares que contaban historias, las siluetas sobrias que hablaban más que mil palabras.</p>
+  <p>GK nace de esa herencia silenciosa, de una pasión íntima por la estética del pasado y una visión clara del presente. Cada prenda, cada accesorio, está concebido como una pieza atemporal, pensada para quienes entienden que la verdadera sofisticación no necesita presentación.</p>
+  <p>Minimalismo, sí, pero con carácter. Elegancia, pero sin exceso. Una forma de vestir que no busca impresionar, sino perdurar.</p>
+  <p>GK &amp; Co. es para quienes valoran el arte del vestir como una forma de expresión refinada. Para quienes encuentran belleza en la sencillez, poder en la discreción, y lujo en los pequeños gestos: un reloj bien elegido, una prenda perfectamente cortada, una mirada que evoca otro tiempo.</p>
+  <p>Bienvenido a GK &amp; Co. Donde el pasado inspira, el presente se viste, y el futuro se hereda.</p>
+</section>
+
+<!-- Sección Misión, Visión y Valores -->
+<section id="mvv" class="oferta-box">
+  <h2>Misión, Visión y Valores</h2>
+
+  <h3>Misión</h3>
+  <p>Ofrecer moda de lujo minimalista y exclusiva, combinando calidad, elegancia atemporal y compromiso con la sostenibilidad.</p>
+
+  <h3>Visión</h3>
+  <p>Ser la marca de referencia para quienes buscan piezas sofisticadas y minimalistas, creando tendencias que trascienden modas pasajeras.</p>
+
+  <h3>Valores</h3>
+  <ul>
+    <li>Calidad y detalle en cada prenda.</li>
+    <li>Elegancia atemporal.</li>
+    <li>Sostenibilidad y responsabilidad.</li>
+    <li>Exclusividad y diseño minimalista.</li>
+  </ul>
+</section>
+
+<!-- Sección Organigrama -->
+<section id="organigrama" class="oferta-box">
+  <h2>Organigrama Empresarial</h2>
+  <img src="{% static 'img/organigrama.png' %}" alt="Organigrama GK &amp; Co." class="main-image" />
+  <p>Visualizamos claramente nuestra estructura interna para garantizar eficiencia, coordinación y calidad en todos los procesos de la marca.</p>
+</section>
+
+<!-- Sección Equipo de Colaboradores -->
+<section id="team" class="product-container">
+  <h2>Conoce a Nuestro Equipo</h2>
+
+  <div class="product-card">
+    <img src="{% static 'img/team1.png' %}" alt="CEO" class="producto-img" />
+    <h3>Galilea Pacheco</h3>
+    <p>CEO &amp; Fundadora</p>
+  </div>
+
+  <div class="product-card">
+    <img src="{% static 'img/team3.png' %}" alt="CoFundador" class="producto-img" />
+    <h3>Enrique Carvajal</h3>
+    <p>CoFundador & Gerente de Marketing</p>
+  </div> 
+
+  <div class="product-card">
+    <img src="{% static 'img/team2.png' %}" alt="Directora de Diseño" class="producto-img" />
+    <h3>Loren Adams</h3>
+    <p>Directora de Diseño</p>
+  </div>
+
+  <div class="product-card">
+    <img src="{% static 'img/team4.png' %}" alt="Responsable de Producción" class="producto-img" />
+    <h3>Kate Hunt</h3>
+    <p>Responsable de Producción</p>
+  </div>
+</section>
+{% endblock %}

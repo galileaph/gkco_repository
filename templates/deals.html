@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}GK &amp; Co. - Ofertas del Mes{% endblock %}
+
+{% block content %}
+<section>
+  <h2>Monthly Specials</h2>
+
+  {% if promos %}
+    <!-- Contenedor del carrusel -->
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        {% for promo in promos %}
+          <div class="swiper-slide">
+            {% if promo.producto.static_image_path %}
+              <img src="{% static promo.producto.static_image_path %}" alt="{{ promo.producto.nombre }}" class="oferta-img">
+            {% else %}
+              <img src="{% static 'img/default.png' %}" alt="Sin imagen" class="oferta-img">
+            {% endif %}
+            <h3>{{ promo.producto.nombre }}</h3>
+            <p>
+              <strong>Del:</strong> {{ promo.fecha_inicio|date:"d/m/Y" }} al {{ promo.fecha_fin|date:"d/m/Y" }}
+            </p>
+            <p>
+              {% if promo.precio_anterior %}
+                <del>€{{ promo.precio_anterior }}</del>
+              {% endif %}
+              {% if promo.precio_actual %}
+                <strong style="color: green;">€{{ promo.precio_actual }}</strong>
+              {% endif %}
+            </p>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Navegación y paginación -->
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+  {% else %}
+    <p>No hay promociones disponibles actualmente.</p>
+  {% endif %}
+</section>
+
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<!-- Inicialización del carrusel -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const swiperContainer = document.querySelector('.mySwiper');
+    if (swiperContainer) {
+      new Swiper(swiperContainer, {
+        loop: true,
+        navigation: {
+          nextEl: '.swiper-button-next',
+          prevEl: '.swiper-button-prev'
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true
+        },
+        spaceBetween: 30,
+        slidesPerView: 1,
+        breakpoints: {
+          640: { slidesPerView: 1 },
+          768: { slidesPerView: 2 },
+          1024: { slidesPerView: 3 }
+        }
+      });
+    }
+  });
+</script>
+
+<!-- CSS extra para asegurar que los slides no se apilen -->
+<style>
+.swiper-wrapper { display: flex; }
+.swiper-slide {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.oferta-img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+</style>
+{% endblock %}

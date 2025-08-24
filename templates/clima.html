@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}GK &amp; Co. - Clima{% endblock %}
+
+{% block content %}
+<section style="padding: 30px 20px; max-width:960px; margin:0 auto;">
+  <h2>Weather Report</h2>
+
+  <div class="climate-form" role="search" aria-label="Buscar ciudad">
+    <input id="cityInput" type="text" placeholder="Escribe ciudad (ej. Quito, London, New York)" />
+    <button id="btnGetWeather">Show weather</button>
+  </div>
+
+  <div id="message"></div>
+  <div id="weatherContainer"></div>
+</section>
+
+<style>
+.climate-form { display:flex; gap:10px; margin-bottom:20px; }
+#cityInput { flex:1; padding:8px; font-size:1rem; }
+#btnGetWeather { padding:8px 15px; cursor:pointer; }
+.weather-card { background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.08); max-width:500px; margin:20px auto; text-align:center; }
+.weather-meta p { margin:5px 0; }
+.climate-error { color:red; margin-top:10px; text-align:center; }
+</style>
+
+<script>
+async function getWeather(ciudad) {
+    const container = document.getElementById('weatherContainer');
+    const msg = document.getElementById('message');
+    container.innerHTML = '';
+    msg.innerHTML = '';
+
+    try {
+        const q = encodeURIComponent(ciudad);
+        const res = await fetch(`/api/clima?ciudad=${q}`);
+        const data = await res.json();
+
+        if (!res.ok || data.error) {
+            msg.innerHTML = `<div class="climate-error">${data.error || 'Ciudad no encontrada'}</div>`;
+            return;
+        }
+
+        const iconUrl = data.icon ? `https://openweathermap.org/img/wn/${data.icon}@2x.png` : '';
+
+        container.innerHTML = `
+          <div class="weather-card" role="region" aria-label="Weather for ${data.city}">
+            <div>
+              ${iconUrl ? `<img src="${iconUrl}" alt="${data.description || 'weather icon'}" />` : ''}
+              <h3>${data.city}${data.country ? ', ' + data.country : ''}</h3>
+              <p>${data.description}</p>
+              <div class="weather-meta">
+                <p><strong>Temperature:</strong> ${data.temp} °C</p>
+                <p><strong>Humidity:</strong> ${data.humidity}%</p>
+                <p><strong>Wind:</strong> ${data.wind_speed} m/s</p>
+              </div>
+            </div>
+          </div>
+        `;
+    } catch(err) {
+        console.error('Error fetching weather:', err);
+        msg.innerHTML = `<div class="climate-error">Error interno al obtener el clima.</div>`;
+    }
+}
+
+document.getElementById('btnGetWeather').addEventListener('click', () => {
+    const ciudad = document.getElementById('cityInput').value.trim() || 'New York';
+    getWeather(ciudad);
+});
+
+// Mostrar clima por defecto al cargar
+window.addEventListener('DOMContentLoaded', () => {
+    getWeather('New York');
+});
+</script>
+{% endblock %}

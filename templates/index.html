@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inicio - GK &amp; Co.{% endblock %}
+
+{% block content %}
+
+<section id="home">
+  <h2>"From past to present"</h2>
+  <img src="{% static 'img/3.png' %}" alt="Imagen editorial GK" class="main-image" />
+</section>
+
+<section id="about" class="oferta-box">
+  <h2>Nuestra Propuesta de Valor</h2>
+  <p>GK & Co. redefine la moda de lujo con piezas minimalistas y exclusivas. Cada prenda está cuidadosamente diseñada para ofrecer elegancia atemporal, confort y sofisticación.</p>
+</section>
+
+<section id="philosophy">
+  <h2>Filosofía de la Marca</h2>
+  <p>Nos inspiramos en la pureza de las formas y la armonía de los detalles. Creemos que menos es más, y cada colección refleja una estética depurada que combina tradición y modernidad.</p>
+</section>
+
+<section id="featured-products" class="product-container">
+  <div class="product-card">
+    <img src="{% static 'img/bag.png' %}" alt="Classic Leather Handbag" class="producto-img" />
+    <h3>Classic Leather Handbag</h3>
+    <p class="price">$820</p>
+  </div>
+  <div class="product-card">
+    <img src="{% static 'img/coat.png' %}" alt="Wool Long Coat" class="producto-img" />
+    <h3>Wool Long Coat</h3>
+    <p class="price">$1250</p>
+  </div>
+  <div class="product-card">
+    <img src="{% static 'img/ring.webp' %}" alt="Emerald Cut Ring" class="producto-img" />
+    <h3>Emerald Cut Ring</h3>
+    <p class="price">$1,750</p>
+  </div>
+</section>
+
+<section id="commitment" class="oferta-box">
+    <h2>Compromiso GK & Co.</h2>
+  <p>Nuestra misión es ofrecer moda de lujo sostenible y exclusiva, priorizando la calidad, los materiales nobles y el diseño atemporal que trasciende tendencias pasajeras.</p>
+</section>
+
+{% endblock %}

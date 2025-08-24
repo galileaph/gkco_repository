@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}GK & Co.{% endblock %}</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Open+Sans&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <img src="{% static 'img/logonegro.png' %}" alt="Logo GK" class="logo" />
+    <h1>GK & Co.</h1>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="{% url 'index' %}">Home</a></li>
+      <li><a href="{% url 'empresa' %}">Empresa</a></li>
+      <li><a href="{% url 'products' %}">Productos</a></li>
+      <li><a href="{% url 'deals' %}">Ofertas del mes</a></li>
+      <li><a href="{% url 'location' %}">Ubicación</a></li>
+      <li><a href="{% url 'news' %}">Noticias</a></li>
+      <li><a href="{% url 'contact' %}">Contacto</a></li>
+      <li><a href="{% url 'clima' %}">Clima</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer>
+    <p>&copy; 2025 GK & Co. - Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>
